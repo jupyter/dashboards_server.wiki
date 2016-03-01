@@ -12,6 +12,4 @@ Returns an HTML page displaying the dashboard.
 
 If the server is configured with an authentication token, provide the token in the "Authorization" header.
 
-> TODO: FORM_DATA with "File" field containing the the uploaded file
-
-> TODO: Uploaded file can be a notebook file or a bundled dashboard file
+To send the dashboard data, use a "form data" request with the "file" parameter set to either a Jupyter Notebook file (`*.ipynb`) or a bundled dashboard file. A bundled dashboard is a ZIP archive containing an `index.ipynb` notebook file along with any resources the notebook requires.
