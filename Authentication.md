@@ -14,7 +14,7 @@ USERNAME=demo PASSWORD="s3cr3t!!" node ./bin/www
 
 ## Example: Twitter OAuth
 
-You can use any Passport strategy to authenticate users. Here's how to implement authentication using the `passport-twitter` strategy. 
+You can use any Passport strategy to authenticate users. Here's how to implement authentication using the `passport-twitter` strategy as an example.
 
 First, install the npm package:
 
@@ -22,39 +22,7 @@ First, install the npm package:
 npm install passport-twitter --save
 ```
 
-Next, create a `./app/auth-twitter.js` file with the following contents:
-
-```javascript
-/**
- * Passport JS strategy for Twitter OAuth.
- */
-var config = require('./config');
-var bodyParser = require('body-parser');
-var passport = require('passport');
-var TwitterStrategy = require('passport-twitter').Strategy;
-
-module.exports = function(app) {
-    app.get('/login', passport.authenticate('twitter'));
-    app.get('/login/callback',
-        passport.authenticate('twitter', {
-            failureRedirect: '/login',
-            successReturnToOrRedirect: '/'
-        })
-    );
-
-    return(new TwitterStrategy({
-        consumerKey: config.get('TWITTER_CONSUMER_KEY'),
-        consumerSecret: config.get('TWITTER_CONSUMER_SECRET'),
-        callbackURL: config.get('TWITTER_CALLBACK_URL')
-    }, function(token, tokenSecret, profile, done) {
-        return done(null, {
-            token: token,
-            tokenSecret: tokenSecret,
-            username: profile.username
-        });
-    }));
-};
-```
+Next, have a look at the `dashboards_server/app/auth-twitter.js` file included in the source tree. If you want to use a different OAuth provider, write your own module mimicking what `auth-twitter.js` does.
 
 Now, [create an application in the Twitter Developer's portal](https://apps.twitter.com/). Set the callback URL for your application to wherever you plan to run your server (http://localhost:3000/login/callback if you're running in the local dev environment).
 
@@ -82,39 +50,7 @@ Install the `passport-box` package:
 npm install passport-box --save
 ```
 
-Create `./app/auth-box.js`:
-
-```javascript
-/**
- * Passport JS strategy for Box OAuth.
- */
-var config = require('./config');
-var bodyParser = require('body-parser');
-var passport = require('passport');
-var BoxStrategy = require('passport-box').Strategy;
-
-module.exports = function(app) {
-    app.get('/login', passport.authenticate('box'));
-    app.get('/login/callback',
-        passport.authenticate('box', {
-            failureRedirect: '/login',
-            successReturnToOrRedirect: '/'
-        })
-    );
-
-    return(new BoxStrategy({
-        clientID: config.get('BOX_CLIENT_ID'),
-        clientSecret: config.get('BOX_CLIENT_SECRET'),
-        callbackURL: config.get('BOX_CALLBACK_URL')
-    }, function(accessToken, refreshToken, profile, done) {
-        return done(null, {
-            accessToken: accessToken,
-            refreshToken: refreshToken,
-            username: profile.login
-        });
-    }));
-};
-```
+Have a look at `dashboards_server/app/auth-box.js`. It is another example of a custom authentication scheme.
 
 Create an app in the [Box developer portal](https://ibm.app.box.com/developers/services) with the callback URL set appropriately.
 
