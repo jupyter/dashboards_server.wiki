@@ -24,14 +24,14 @@ npm install passport-twitter --save
 
 Next, have a look at the `dashboards_server/app/auth-twitter.js` file included in the source tree. If you want to use a different OAuth provider, write your own module mimicking what `auth-twitter.js` does.
 
-Now, [create an application in the Twitter Developer's portal](https://apps.twitter.com/). Set the callback URL for your application to wherever you plan to run your server (http://localhost:3000/login/callback if you're running in the local dev environment).
+Now, [create an application in the Twitter Developer's portal](https://apps.twitter.com/). Set the callback URL for your application to wherever you plan to run your server (http://localhost:3000/login/twitter/callback if you're running in the local dev environment).
 
 Export these values to your local shell environment:
 
 ```bash
 export TWITTER_CONSUMER_KEY='your twitter app key'
 export TWITTER_CONSUMER_SECRET='your twitter app secret'
-export TWITTER_CALLBACK_URL='http://localhost:3000/login/callback'
+export TWITTER_CALLBACK_URL='http://localhost:3000/login/twitter/callback'
 ```
 
 Finally, start the server with the `auth-twitter` strategy configured.
@@ -59,7 +59,7 @@ Export the critical values to the server environment:
 ```bash
 export BOX_CLIENT_ID='your box app client id'
 export BOX_CLIENT_SECRET='your box app client secret'
-export BOX_CALLBACK_URL='http://127.0.0.1:3000/login/callback'
+export BOX_CALLBACK_URL='https://127.0.0.1:3000/login/box/callback'
 ```
 
 Start the server with the `auth-box` module:
@@ -67,3 +67,5 @@ Start the server with the `auth-box` module:
 ```bash
 AUTH_STRATEGY='./app/auth-box' node ./bin/www
 ```
+
+**Note:** Box requires an HTTPS callback so you'll need to use at least a self-signed certificate.
