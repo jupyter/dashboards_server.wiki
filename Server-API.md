@@ -29,13 +29,15 @@
 
   - To send the dashboard data, use a "form data" request with a field named "file" set to either a Jupyter Notebook file (`*.ipynb`) or a bundled dashboard file (`*.zip`).
 
-  - A bundled dashboard is a ZIP archive containing an `index.ipynb` notebook file along with any resources the notebook requires. For example:
+    - A bundled dashboard is a ZIP archive containing an `index.ipynb` notebook file along with any resources the notebook requires. For example:
 
-        bundle.zip:
-            index.ipynb
-            stylesheet.css
-            image.jpg
-            urth_components/
+            bundle.zip:
+                index.ipynb
+                stylesheet.css
+                image.jpg
+                urth_components/
+
+  - Response will contain a link to the uploaded dashboard
 
 ### Kernel Proxy
 
