@@ -21,7 +21,13 @@
 ### Upload Notebook
 
 `POST /_api/notebooks/[PATH/]NAME`
-  - `NAME` will be the new dashboard's public name. `PATH` is optional. The uploaded dashboard is accessible at `/dashboards/[PATH/]NAME`.
+
+  - URL Parameters:
+      * NAME: the new dashboard's public name
+      * PATH: optional path to place the notebook
+          * For example, `POST /_api/notebooks/foo/bar/baz` will name the uploaded notebook `baz.ipynb` and place it in the `foo/bar` directory
+
+  - The uploaded dashboard is accessible at `/dashboards/[PATH/]NAME`.
 
   - If the server is configured with an authentication token, provide the token in the "Authorization" header:
 
@@ -37,7 +43,23 @@
                 image.jpg
                 urth_components/
 
-  - Response will contain a link to the uploaded dashboard
+  - Response contains the following fields:
+
+    * message: upload result status message
+    * status: HTTP response status code
+    * url: relative URL used to upload notebook
+    * link: public link to access uploaded notebook
+
+    Example:
+
+    ```
+    {
+        "message": "Notebook successfully uploaded",
+        "status": 201,
+        "url": "/notebooks/p1",
+        "link": "http://192.168.99.100:3000/dashboards/p1"
+    }
+    ```
 
 ### Kernel Proxy
 
