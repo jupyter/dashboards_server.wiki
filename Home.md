@@ -1,7 +1,8 @@
-## [Authentication](./Authentication)
+## Overview
 
-Information about how to implement and configure authentication strategies for dashboard server access.
+See https://github.com/jupyter-incubator/dashboards/wiki for an overview of the dashboards effort in Jupyter incubator.
 
-## [Server API](./Server-API)
+## Developer resources
 
-Documentation of the web API provided by the dashboards server.
+* [Authentication](./Authentication) - Information about how to implement and configure authentication strategies for dashboard server access.
+* [Server API](./Server-API) - Documentation of the web API provided by the dashboards server.
