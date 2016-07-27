@@ -61,6 +61,35 @@
     }
     ```
 
+### Delete Dashboard
+
+`DELETE /_api/notebooks/PATH`
+
+  - URL Parameters:
+      * PATH: path of dashboard to be deleted
+          * For example, to delete a dashboard available at `http://HOST/dashboards/foo/bar/baz`, send a request to `DELETE /_api/notebooks/foo/bar/baz`
+
+  - If the server is configured with an authentication token, provide the token in the "Authorization" header:
+
+        Authorization: token 1234567890abcdef
+
+  - Returns status code `204` on success.
+    - Only allows deletion of notebook files or bundled dashboards. A request for any other path will return status code `400`.
+
+### Clear Cached Dashboards
+
+`DELETE /_api/cache[/PATH]`
+
+  - Clear the cached version of a dashboard or all dashboards. On the next GET request(s), the dashboard(s) will be read from storage.
+  - URL Parameters:
+      * PATH: path of dashboard; if not specified, deletes entire cache
+
+  - If the server is configured with an authentication token, provide the token in the "Authorization" header:
+
+        Authorization: token 1234567890abcdef
+
+  - Returns status code `200` on success.
+
 ### Kernel Proxy
 
 `GET|POST|PUT|DELETE /api/*`
