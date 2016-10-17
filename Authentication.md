@@ -69,3 +69,24 @@ AUTH_STRATEGY='./app/auth-box' node ./bin/www
 ```
 
 **Note:** Box requires an HTTPS callback so you'll need to use at least a self-signed certificate.
+
+## Example: Auth0 OAuth
+
+Requirements:
+
+```
+npm install passport-auth0
+```
+
+To use Auth0 as an auth provider you need a couple of environment variables from a created Auth0 client:
+
+1. `AUTH0_DOMAIN`: Domain of the Auth0 account. e.g. `jupyter.auth0.com`
+2. `AUTH0_CLIENT_ID`: From the Auth0 client
+3. `AUTH0_CLIENT_SECRET`: From the Auth0 client
+4. `AUTH0_CALLBACK_URL`: `http://DASHBOARD_SERVER_HOST:3000/callback`, This value should be in the `Allowed Callback URLs` on the Auth0 client. e.g. `http://localhost:3000/callback` for local testing.
+
+Start the server with the `auth-auth0` module:
+
+```
+AUTH_STRATEGY='./app/auth-auth0' node ./bin/www
+```
