@@ -6,3 +6,4 @@ See https://github.com/jupyter-incubator/dashboards/wiki for an overview of the 
 
 * [Authentication](./Authentication) - Information about how to implement and configure authentication strategies for dashboard server access.
 * [Server API](./Server-API) - Documentation of the web API provided by the dashboards server.
+* [Relation to Thebe](https://github.com/jupyter-incubator/dashboards_server/wiki/Relation-to-The    be) - How the dashboard server differs from [Thebe](https://github.com/oreillymedia/thebe)
